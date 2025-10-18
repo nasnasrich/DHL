@@ -4,18 +4,18 @@ import CardContent from '@mui/material/CardContent';
 import CardMedia from '@mui/material/CardMedia';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import image from '../assets/sr.jpg'
+import image from '../assets/sr.jpg';
 import axios from "axios";
-import React, { useState, useEffect } from "react";
-
+import { useState, useEffect } from "react";
+ 
 export default function MediaCard() {
-const [data, setData] = useState([]);
+  const [data, setData] = useState([]);
 
-useEffect(() => {
+  useEffect(() => {
     axios
       .get("https://jsonplaceholder.typicode.com/posts")
       .then((res) => {
-        setData(res.data.slice(0, 9));
+        setData(res.data.slice(0, 9)); // Get first 9 items
         console.log(res.data);
       })
       .catch((err) => {
@@ -24,7 +24,6 @@ useEffect(() => {
   }, []);
 
   return (
-
     <div
       style={{
         display: "flex",
@@ -34,30 +33,27 @@ useEffect(() => {
         padding: "20px",
       }}
     >
-    
-     {data.map((info) => (
-
-    <Card sx={{ maxWidth: 345 }}>
-      <CardMedia
-        sx={{ height: 140 }}
-        image={image}
-        title="green iguana"
-      />
-      <CardContent>
-        <Typography gutterBottom variant="h5" component="div">
-          DHL
-        </Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          Lizards are a widespread group of squamate reptiles, with over 6,000
-          species, ranging across all continents except Antarctica
-        </Typography>
-      </CardContent>
-      <CardActions>
-        <Button size="small">Share</Button>
-        <Button size="small">Learn More</Button>
-      </CardActions>
-    </Card>
-    ))}
+      {data.map((info) => (
+        <Card key={info.id} sx={{ maxWidth: 345 }}>
+          <CardMedia
+            sx={{ height: 140 }}
+            image={image}
+            title={info.title}
+          />
+          <CardContent>
+            <Typography gutterBottom variant="h6" component="div">
+              {info.title}
+            </Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+              {info.body}
+            </Typography>
+          </CardContent>
+          <CardActions>
+            <Button size="small">Share</Button>
+            <Button size="small">Learn More</Button>
+          </CardActions>
+        </Card>
+      ))}
     </div>
   );
 }
